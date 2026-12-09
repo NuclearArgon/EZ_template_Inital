@@ -59,8 +59,8 @@ void basic_auton() { //close claw, drive back, open claw
   //lift up a little bit
  
   
-  //drive backward 12 inches
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED, false);
+  //drive 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
@@ -79,8 +79,8 @@ void blue_single_flip() {
   //lift up a little bit
  
   
-  //drive backward 12 inches
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED, false);
+  //drive 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
@@ -127,8 +127,8 @@ void red_double_flip() {
   //lift up a little bit
  
   
-  //drive backward 12 inches
-  chassis.pid_drive_set(-12_in, DRIVE_SPEED, false);
+  //drive 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
