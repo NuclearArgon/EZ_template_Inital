@@ -174,7 +174,7 @@ void red_double_flip() {
 //  setLift(0);
 //  chassis.pid_drive_set(-17_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
-//  toggleMatchLoader();
+//  toggleCleaver();
 //  setClaw(0);
 //
 //  //Stage 2 (getting to far side of right long goal and scoring)
@@ -207,7 +207,7 @@ void red_double_flip() {
 //  pros::delay(3000);
 //  setLift(0);
 //  setClaw(0);
-//  toggleMatchLoader();
+//  toggleCleaver();
 //
 //  //Stage 3 (getting far right loader and scoring)
 //  chassis.pid_drive_set(29_in, 30, true);
@@ -217,7 +217,7 @@ void red_double_flip() {
 //  pros::delay(500);
 //  setClaw(0);
 //  chassis.pid_drive_set(-30_in, 75, true);
-//  toggleMatchLoader();
+//  toggleCleaver();
 //  chassis.pid_wait();
 //  
 //  setClaw(-127);
@@ -237,7 +237,7 @@ void red_double_flip() {
 //  chassis.pid_wait();
 //  chassis.pid_turn_set(0_deg, TURN_SPEED);
 //  chassis.pid_wait();
-//  toggleMatchLoader();
+//  toggleCleaver();
 //  //Change in drive motion from working code, if this messes up delete from here to next comment
 //  chassis.pid_drive_set(-16_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
@@ -262,7 +262,7 @@ void red_double_flip() {
 //  setClaw(0);
 //  chassis.pid_drive_set(-20_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
-//  toggleMatchLoader();
+//  toggleCleaver();
 //
 //  //Stage 5 (getting to close side of left long goal and scoring)
 //  chassis.pid_turn_set(270_deg, TURN_SPEED);
@@ -286,7 +286,7 @@ void red_double_flip() {
 //  pros::delay(2000); 
 //  setLift(0);
 //  setClaw(0);
-//  toggleMatchLoader();
+//  toggleCleaver();
 //
 //  //Stage 6 (getting close left loader and scoring)
 //  chassis.pid_drive_set(29_in, 50, true);
@@ -301,7 +301,7 @@ void red_double_flip() {
 //  pros::delay(2500);
 //  setLift(0);
 //  setClaw(0);
-//  toggleMatchLoader();
+//  toggleCleaver();
 //
 //  //Stage 7 (parking) commented out to protect bot from agressive testing, uncomment when ready to test parking
 //  /*

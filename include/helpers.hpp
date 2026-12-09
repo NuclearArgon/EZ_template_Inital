@@ -6,9 +6,9 @@ void setLift(int liftPower);
 
 
 //Pneumatics
-void setMatchLoader(bool extended); //bool= Boolean= True or false
+void setCleaver(bool extended); //bool= Boolean= True or false
 void setMidGoal(bool extended);
-void toggleMatchLoader();
+void toggleCleaver();
 void toggleMidGoal();
-void setDescore(bool extended);
-void toggleDescore();
+void setToggle(bool extended);
+void toggleToggle();

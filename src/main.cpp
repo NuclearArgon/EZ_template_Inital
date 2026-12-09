@@ -317,13 +317,12 @@ else{
 */
 
 //pneumatics
-if(master.get_digital_new_press(DIGITAL_Y)){ //only going to use one button press until you let go NEED
-  toggleMatchLoader();
+if(master.get_digital_new_press(DIGITAL_A)){ //only going to use one button press until you let go NEED
+  toggleToggle(); // toggle piston
 }
 
-if(master.get_digital_new_press(DIGITAL_B)){ //changed from L1 to down
-  toggleDescore();
-  
+if(master.get_digital_new_press(DIGITAL_B)){ //only one press until you let go
+  toggleCleaver(); // cleaver
 }
 
 

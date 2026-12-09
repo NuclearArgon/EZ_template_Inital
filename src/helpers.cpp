@@ -23,17 +23,17 @@ setClaw(0); to turn it off)*/
 
 
 //pneumatics
-//match loader
-void setMatchLoader(bool extended){
+//cleaver
+void setCleaver(bool extended){
     if(extended){
-        match_loader.extend(); //true = open/extended
+        cleaver.extend(); //true = open/extended
     }
     else{
-        match_loader.retract(); //false = closed/retracted
+        cleaver.retract(); //false = closed/retracted
     }
 }
-void toggleMatchLoader(){
-    match_loader.toggle();
+void toggleCleaver(){
+    cleaver.toggle();
 }
 
 //Mid goal pnematics
@@ -49,17 +49,17 @@ void toggleMidGoal(){
     mid_goal.toggle();
 }
 
-// descore mech
-void setDescore(bool extended){
+// toggle piston
+void setToggle(bool extended){
     if(extended){
-        Descore.extend(); //true = open/extended
+        toggle_piston.extend(); //true = open/extended
     }
     else{
-        Descore.retract(); //false = closed/retracted
+        toggle_piston.retract(); //false = closed/retracted
     }
 }
 
-void toggleDescore(){
-     Descore.toggle();
+void toggleToggle(){
+     toggle_piston.toggle();
     
 }
