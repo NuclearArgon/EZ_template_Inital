@@ -78,19 +78,19 @@ void basic_auton() { //close claw, drive forward, open claw
   chassis.pid_drive_set( 20_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(148_deg, TURN_SPEED); // 58 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set( 90_deg, TURN_SPEED);
+  chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_turn_set(148_deg, TURN_SPEED); // 238 - 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
@@ -99,7 +99,7 @@ void basic_auton() { //close claw, drive forward, open claw
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in,DRIVE_SPEED, false);
@@ -110,7 +110,7 @@ void basic_auton() { //close claw, drive forward, open claw
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_turn_set(328_deg, TURN_SPEED); // 238 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
