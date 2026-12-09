@@ -51,7 +51,7 @@ void default_constants() {
 ///
 // Drive Example
 ///
-void basic_auton() { //close claw, drive back, open claw
+void basic_auton() { //close claw, drive forward, open claw
   //start with the claw closed
   setClaw(-127);
   pros::delay(300);
@@ -59,7 +59,7 @@ void basic_auton() { //close claw, drive back, open claw
   //lift up a little bit
  
   
-  //drive 12 inches
+  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
@@ -79,7 +79,7 @@ void blue_single_flip() {
   //lift up a little bit
  
   
-  //drive 12 inches
+  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
@@ -88,24 +88,24 @@ void blue_single_flip() {
   pros::delay(500);
   setClaw(0); // stop and hold open
 
-  chassis.pid_drive_set(15_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   chassis.pid_turn_set( 58_deg, TURN_SPEED);
   chassis.pid_wait();
 
 
-  chassis.pid_drive_set( -9_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
   chassis.pid_turn_set(190_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-24_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(24_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  //chassis.pid_drive_set(9.5_in, DRIVE_SPEED, false);
+  //chassis.pid_drive_set(-9.5_in, DRIVE_SPEED, false);
   //chassis.pid_wait();
-  //chassis.pid_drive_set(1_in, DRIVE_SPEED, false);
+  //chassis.pid_drive_set(-1_in, DRIVE_SPEED, false);
   //chassis.pid_wait();
 
   //lift up, then stop after 3 seconds so the chain doesnt snap
@@ -127,7 +127,7 @@ void red_double_flip() {
   //lift up a little bit
  
   
-  //drive 12 inches
+  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   pros::delay(800);
@@ -136,25 +136,25 @@ void red_double_flip() {
   pros::delay(500);
   setClaw(0); // stop and hold open
 
-  chassis.pid_drive_set(15_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   chassis.pid_turn_set( 58_deg, TURN_SPEED);
   chassis.pid_wait();
 
 
-  chassis.pid_drive_set( -9_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(9_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
   chassis.pid_turn_set(210_deg, TURN_SPEED);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-24_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(24_in, DRIVE_SPEED, false);
   chassis.pid_wait();
   
-  chassis.pid_drive_set(8_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(-8_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(-10_in, DRIVE_SPEED, false);
+  chassis.pid_drive_set(10_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 //
 //  //Change in drive motion from working code, if this messes up delete from here to next comment
