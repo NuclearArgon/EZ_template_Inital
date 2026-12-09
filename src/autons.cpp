@@ -145,7 +145,7 @@ void red_double_flip() {
   chassis.pid_drive_set( -9_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(190_deg, TURN_SPEED);
+  chassis.pid_turn_set(210_deg, TURN_SPEED);
   chassis.pid_wait();
 
   chassis.pid_drive_set(-24_in, DRIVE_SPEED, false);

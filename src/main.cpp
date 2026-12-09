@@ -240,8 +240,6 @@ void ez_template_extras() {
 void opcontrol() {
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_BRAKE);
-  bool claw_open = false; // claw starts closed, R2 toggles it
-  int claw_timer = 0;     // counts down while the claw runs at full power
 
   //check button states first to prevent conflicts
 
@@ -249,7 +247,7 @@ void opcontrol() {
 
   /*L1 does top stage and mid
   l2 same as l1 but activates pnematic
-  r2 toggles the claw open/closed
+  r1 opens the claw, r2 closes the claw, let go to stop
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -266,26 +264,20 @@ void opcontrol() {
     // Put more user control code here!
     // . . 
     
+  bool r1_pressed=master.get_digital(DIGITAL_R1);
+  bool r2_pressed=master.get_digital(DIGITAL_R2);
   bool l1_pressed=master.get_digital(DIGITAL_L1);
   bool l2_pressed=master.get_digital(DIGITAL_L2);
 
-// Claw motor control - press R2 to toggle open/closed
-if(master.get_digital_new_press(DIGITAL_R2)){ //only one press until you let go
-  claw_open = !claw_open;
-  claw_timer = 50; // 50 loops x 10ms = half a second at full power
+// Claw motor control - hold R1 to open, hold R2 to close, let go to stop
+if(r1_pressed){
+  setClaw(127);    // Open claw
 }
-
-int claw_power = 30;   // light power to keep it open/gripping
-if(claw_timer > 0){
-  claw_power = 127;    // full power right after pressing so it moves fast
-  claw_timer--;
-}
-
-if(claw_open){
-  setClaw(claw_power);     // Open claw
+else if(r2_pressed){
+  setClaw(-127);   // Close claw
 }
 else {
-  setClaw(-claw_power);    // Close claw and keep gripping
+  setClaw(0);      // Stop and hold in place (brake is set to hold)
 }
 
 // Lift motor control - L1 goes up, L2 goes down, let go to brake where it is
