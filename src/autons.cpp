@@ -1,4 +1,5 @@
 #include "main.h"
+#include "subsystems.hpp"
 
 /////
 // For installation, upgrading, documentations, and tutorials, check out our website!
@@ -67,6 +68,58 @@ void basic_auton() { //close claw, drive forward, open claw
   setClaw(127);
   pros::delay(500);
   setClaw(0); // stop and hold open
+
+  chassis.pid_drive_set( -12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(58_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set( 20_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set( 90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(5_in,DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  // activate claw shit here like intake the stuff from match loader before driving back to put stuff in
+  // then here drive backwards to place thingy to put cone
+  chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  //raise lift to get ready to put cone down
+  //lower lift to put cone down
+  //here do inverse to get back to match loader
+  
 }
 
 
