@@ -1,7 +1,7 @@
 #include "main.h"
 
 //motors
-extern pros::Motor claw_motor; //Claw half motor on port 17 R1 open, R2 close
+extern pros::Motor claw_motor; //Claw half motor on port 17 R2 open, R1 close
 extern pros::MotorGroup lift_motors; // Lift motors on ports 18 and 8 L1/L2
 
 //Pneumatics

@@ -247,7 +247,7 @@ void opcontrol() {
 
   /*L1 does top stage and mid
   l2 same as l1 but activates pnematic
-  r1 opens the claw, r2 closes the claw, let go to stop
+  r2 opens the claw, r1 closes the claw, let go to stop
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -269,11 +269,11 @@ void opcontrol() {
   bool l1_pressed=master.get_digital(DIGITAL_L1);
   bool l2_pressed=master.get_digital(DIGITAL_L2);
 
-// Claw motor control - hold R1 to open, hold R2 to close, let go to stop
-if(r1_pressed){
+// Claw motor control - hold R2 to open, hold R1 to close, let go to stop
+if(r2_pressed){
   setClaw(127);    // Open claw
 }
-else if(r2_pressed){
+else if(r1_pressed){
   setClaw(-127);   // Close claw
 }
 else {
