@@ -45,7 +45,7 @@ void initialize() {
   // chassis.odom_tracker_left_set(&vert_tracker);
 
   // Configure your chassis controls
-  chassis.opcontrol_curve_buttons_toggle(true);   // Enables modifying the controller curve with buttons on the joysticks
+  chassis.opcontrol_curve_buttons_toggle(false);  // Off because right arrow is the cleaver
   chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
   chassis.opcontrol_drive_reverse_set(true);      // Keeps the sticks driving the same way, since positive is forward in autons
   chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
@@ -54,7 +54,7 @@ void initialize() {
   default_constants();
 
   lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); // lift stays where it stops (auton and driver)
-  claw_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // claw stays where it stops (auton and driver)
+  clawintake_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // claw stays where it stops (auton and driver)
 
   // These are already defaulted to these buttons, but you can change the left/right curve buttons here!
   // chassis.opcontrol_curve_buttons_left_set(pros::E_CONTROLLER_DIGITAL_LEFT, pros::E_CONTROLLER_DIGITAL_RIGHT);  // If using tank, only the left side is used.
@@ -189,7 +189,7 @@ pros::Task ezScreenTask(ez_screen_task);
 
 /**
  * Gives you some extras to run in your opcontrol:
- * - run your autonomous routine in opcontrol by pressing DOWN and B
+ * - run your autonomous routine in opcontrol by pressing UP and A
  *   - to prevent this from accidentally happening at a competition, this
  *     is only enabled when you're not connected to competition control.
  * - gives you a GUI to change your PID values live by pressing X
@@ -208,7 +208,7 @@ void ez_template_extras() {
       chassis.pid_tuner_toggle();
 
     // Trigger the selected autonomous routine
-    if (master.get_digital(DIGITAL_B) && master.get_digital(DIGITAL_DOWN)) {
+    if (master.get_digital(DIGITAL_A) && master.get_digital(DIGITAL_UP)) {
       pros::motor_brake_mode_e_t preference = chassis.drive_brake_get();
       autonomous();
       chassis.drive_brake_set(preference);
@@ -248,7 +248,9 @@ void opcontrol() {
 
   /*L1 does top stage and mid
   l2 same as l1 but activates pnematic
-  r2 opens the claw, r1 closes the claw, let go to stop
+  r2 opens the claw intake, r1 closes it, let go to stop
+  y spins the toggle forward, b spins it backward, let go to stop
+  down arrow is the toggle blocker, right arrow is the cleaver
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -269,16 +271,18 @@ void opcontrol() {
   bool r2_pressed=master.get_digital(DIGITAL_R2);
   bool l1_pressed=master.get_digital(DIGITAL_L1);
   bool l2_pressed=master.get_digital(DIGITAL_L2);
+  bool y_pressed=master.get_digital(DIGITAL_Y);
+  bool b_pressed=master.get_digital(DIGITAL_B);
 
-// Claw motor control - hold R2 to open, hold R1 to close, let go to stop
+// Claw intake motor control - hold R2 to open, hold R1 to close, let go to stop
 if(r2_pressed){
-  setClaw(127);    // Open claw
+  setClawIntake(127);    // Open claw
 }
 else if(r1_pressed){
-  setClaw(-127);   // Close claw
+  setClawIntake(-127);   // Close claw
 }
 else {
-  setClaw(0);      // Stop and hold in place (brake is set to hold)
+  setClawIntake(0);      // Stop and hold in place (brake is set to hold)
 }
 
 // Lift motor control - L1 goes up, L2 goes down, let go to brake where it is
@@ -291,38 +295,50 @@ else if(l2_pressed){
 else {
   setLift(0);     // Stop and hold in place (brake is set to hold)
 }
+
+// Toggle motor control - hold Y to spin forward, hold B to spin backward, let go to stop
+if(y_pressed){
+  setToggle(127);   // Spin forward
+}
+else if(b_pressed){
+  setToggle(-127);  // Spin backward
+}
+else {
+  setToggle(0);     // Stop
+}
+
 /*    //R1/R2: control claw motor (full power)
 if(r1_pressed && !r2_pressed && !l1_pressed && !l2_pressed){ 
-  setClaw(-127); //Intakes balls 
+  setClawIntake(-127); //Intakes balls 
 
 }
 else if(r2_pressed && !l1_pressed && !l2_pressed){ //outtake balls out of bottom
-  setClaw(127);//full reverse
+  setClawIntake(127);//full reverse
   setLift(-127);
 }
 //stop
 else if(l1_pressed){
-  setClaw(-127);
+  setClawIntake(-127);
   setLift(127);
 }
 else if(l2_pressed){
   setLift(127);
-  setClaw(-127);
+  setClawIntake(-127);
   setMidGoal(true);
 }
 else{
-  setClaw(0);
+  setClawIntake(0);
   setLift(0);
   setMidGoal(false);
 }
 */
 
 //pneumatics
-if(master.get_digital_new_press(DIGITAL_A)){ //only going to use one button press until you let go NEED
-  toggleToggle(); // toggle piston
+if(master.get_digital_new_press(DIGITAL_DOWN)){ //only going to use one button press until you let go NEED
+  toggleToggleBlocker(); // toggle blocker
 }
 
-if(master.get_digital_new_press(DIGITAL_B)){ //only one press until you let go
+if(master.get_digital_new_press(DIGITAL_RIGHT)){ //only one press until you let go
   toggleCleaver(); // cleaver
 }
 

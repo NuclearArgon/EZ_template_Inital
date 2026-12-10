@@ -54,9 +54,9 @@ void default_constants() {
 ///
 void basic_auton() { //close claw, drive forward, open claw
   //start with the claw closed
-  setClaw(-127);
+  setClawIntake(-127);
   pros::delay(300);
-  setClaw(-30); // light grip so it stays closed
+  setClawIntake(-30); // light grip so it stays closed
   //lift up a little bit
  
   
@@ -65,9 +65,9 @@ void basic_auton() { //close claw, drive forward, open claw
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
-  setClaw(127);
+  setClawIntake(127);
   pros::delay(500);
-  setClaw(0); // stop and hold open
+  setClawIntake(0); // stop and hold open
 
   chassis.pid_drive_set( -12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -126,9 +126,9 @@ void basic_auton() { //close claw, drive forward, open claw
 
 void blue_single_flip() {
   //start with the claw closed
-  setClaw(-127);
+  setClawIntake(-127);
   pros::delay(300);
-  setClaw(-30); // light grip so it stays closed
+  setClawIntake(-30); // light grip so it stays closed
   //lift up a little bit
  
   
@@ -137,9 +137,9 @@ void blue_single_flip() {
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
-  setClaw(127);
+  setClawIntake(127);
   pros::delay(500);
-  setClaw(0); // stop and hold open
+  setClawIntake(0); // stop and hold open
 
   chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -174,9 +174,9 @@ void blue_single_flip() {
 // Combining Turn + Drive
 ///
 void red_double_flip() {
- setClaw(-127);
+ setClawIntake(-127);
   pros::delay(300);
-  setClaw(-30); // light grip so it stays closed
+  setClawIntake(-30); // light grip so it stays closed
   //lift up a little bit
  
   
@@ -185,9 +185,9 @@ void red_double_flip() {
   chassis.pid_wait();
   pros::delay(800);
   //open the claw
-  setClaw(127);
+  setClawIntake(127);
   pros::delay(500);
-  setClaw(0); // stop and hold open
+  setClawIntake(0); // stop and hold open
 
   chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -220,7 +220,7 @@ void red_double_flip() {
 //  //End of change
 //  chassis.pid_drive_set(17_in, 40, true);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  pros::delay(2600);
 //  setLift(127);
 //  pros::delay(50);
@@ -228,7 +228,7 @@ void red_double_flip() {
 //  chassis.pid_drive_set(-17_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
 //  toggleCleaver();
-//  setClaw(0);
+//  setClawIntake(0);
 //
 //  //Stage 2 (getting to far side of right long goal and scoring)
 //  chassis.pid_turn_set(90_deg, TURN_SPEED);
@@ -255,29 +255,29 @@ void red_double_flip() {
 //  chassis.pid_drive_set(-17_in, 75, true);
 //  chassis.pid_wait();
 //
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  setLift(127);
 //  pros::delay(3000);
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  toggleCleaver();
 //
 //  //Stage 3 (getting far right loader and scoring)
 //  chassis.pid_drive_set(29_in, 30, true);
 //  chassis.pid_wait();
 //
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  pros::delay(500);
-//  setClaw(0);
+//  setClawIntake(0);
 //  chassis.pid_drive_set(-30_in, 75, true);
 //  toggleCleaver();
 //  chassis.pid_wait();
 //  
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  setLift(127);
 //  pros::delay(2000);
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  
 //
 //  //Stage 4 (going to left side and getting left far loader) 
@@ -296,23 +296,23 @@ void red_double_flip() {
 //  chassis.pid_wait();
 //  //edit to score clump on goal once rest of code b4 this is working
 //  /*
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  setLift(127);
 //  pros::delay(3000);
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  */
 //  chassis.pid_drive_set(16_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
 //  //End of change
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  chassis.pid_drive_set(28_in, 50, true);
 //  chassis.pid_wait();
 //  pros::delay(3000); 
 //  setLift(127);
 //  pros::delay(50);
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  chassis.pid_drive_set(-20_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
 //  toggleCleaver();
@@ -334,26 +334,26 @@ void red_double_flip() {
 //  chassis.pid_wait();
 //  chassis.pid_drive_set(-14_in, 90, true);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  setLift(127);
 //  pros::delay(2000); 
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  toggleCleaver();
 //
 //  //Stage 6 (getting close left loader and scoring)
 //  chassis.pid_drive_set(29_in, 50, true);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  pros::delay(3000);
-//  setClaw(0);
+//  setClawIntake(0);
 //  chassis.pid_drive_set(-30_in, 75, true);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  setLift(127);
 //  pros::delay(2500);
 //  setLift(0);
-//  setClaw(0);
+//  setClawIntake(0);
 //  toggleCleaver();
 //
 //  //Stage 7 (parking) commented out to protect bot from agressive testing, uncomment when ready to test parking
@@ -366,13 +366,13 @@ void red_double_flip() {
 //  chassis.pid_wait();
 //  chassis.pid_turn_set(180_deg, TURN_SPEED);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  chassis.pid_drive_set(40_in, 127, true);
 //  chassis.pid_wait();
 //  chassis.pid_drive_set(10_in, 80, true);
 //  chassis.pid_wait();
 //  pros::delay(4000);
-//  setClaw(0);
+//  setClawIntake(0);
 //  */
 //  //Stage 7 redo (hopefully parking better)commented out for now to not interfere with testing other stages
 ///*
@@ -392,11 +392,11 @@ void red_double_flip() {
 //  chassis.pid_wait();
 //  chassis.pid_turn_set(90_deg, TURN_SPEED);
 //  chassis.pid_wait();
-//  setClaw(-127);
+//  setClawIntake(-127);
 //  chassis.pid_drive_set(40_in, DRIVE_SPEED, true);
 //  chassis.pid_wait();
 //  pros::delay(4000);
-//  setClaw(0);
+//  setClawIntake(0);
 //*/
 //
 //

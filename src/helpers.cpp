@@ -1,9 +1,9 @@
 #include "main.h"
 
 
-//claw and lift
-void setClaw(int clawPower){
-    claw_motor.move(clawPower);
+//claw intake, lift and toggle
+void setClawIntake(int clawIntakePower){
+    clawintake_motor.move(clawIntakePower);
 }
 
 
@@ -13,8 +13,12 @@ void setClaw(int clawPower){
 void setLift(int liftPower){
     lift_motors.move(liftPower);
 }
-/* setClaw(127); to turn it on
-setClaw(0); to turn it off)*/
+
+void setToggle(int togglePower){
+    toggle_motor.move(togglePower);
+}
+/* setClawIntake(127); to turn it on
+setClawIntake(0); to turn it off)*/
 
 
 
@@ -49,17 +53,17 @@ void toggleMidGoal(){
     mid_goal.toggle();
 }
 
-// toggle piston
-void setToggle(bool extended){
+// toggle blocker
+void setToggleBlocker(bool extended){
     if(extended){
-        toggle_piston.extend(); //true = open/extended
+        toggle_blocker.extend(); //true = open/extended
     }
     else{
-        toggle_piston.retract(); //false = closed/retracted
+        toggle_blocker.retract(); //false = closed/retracted
     }
 }
 
-void toggleToggle(){
-     toggle_piston.toggle();
+void toggleToggleBlocker(){
+     toggle_blocker.toggle();
     
 }
