@@ -54,13 +54,11 @@ void default_constants() {
 ///
 void basic_auton() { //intake, lift a little, drive forward, turn left, drive forward, open claw
   //intake at full speed until the drop
-  setClawIntake(-127);
+  setClawIntake(127);
 
-  //lift up about 3 inches while driving forward 12 inches
-  setLift(-127);
+  //lift up 3 motor rotations while driving forward 12 inches
+  lift_motors.move_relative(-1080, 600); // -1080 degrees = 3 rotations up, 600 = full speed, stops and holds on its own
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  pros::delay(200); // how long the lift goes up, change this to get 3 inches
-  setLift(0);       // stop and hold
   chassis.pid_wait_quick_chain();
 
   //turn left
