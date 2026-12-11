@@ -9,7 +9,7 @@ pros::Motor toggle_motor(16,pros::v5::MotorGears::green); //Toggle half motor (5
 //Pneumatics
 pros::adi::Pneumatics cleaver('A',false); // Cleaver on 3-wire port A - down arrow toggles it
 pros::adi::Pneumatics mid_goal('C',false); // Match loader mechanism
-pros::adi::Pneumatics toggle_blocker('B',false); // Toggle blocker on 3-wire port B - right arrow toggles it and opens the claw
+pros::adi::Pneumatics toggle_blocker('B',false); // Toggle blocker on 3-wire port B - right arrow toggles it and spins the claw
 /*Funtions to use for pneumatics
 cleaver.extend();
 cleaver.retract();
