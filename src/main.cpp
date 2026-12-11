@@ -242,7 +242,7 @@ void ez_template_extras() {
 void opcontrol() {
   // This is preference to what you like to drive on
   chassis.drive_brake_set(MOTOR_BRAKE_BRAKE);
-  int claw_open_timer = 0; // counts down while the claw opens after pressing right arrow
+  bool claw_spinning = false; // right arrow turns the claw spinning on and off
 
   //check button states first to prevent conflicts
 
@@ -252,7 +252,7 @@ void opcontrol() {
   l2 same as l1 but activates pnematic
   r2 opens the claw intake, r1 closes it, let go to stop
   y spins the toggle forward, b spins it backward, let go to stop
-  right arrow is the toggle blocker (pneumatic B) and spins the claw, down arrow is the cleaver (pneumatic A)
+  right arrow is the toggle blocker (pneumatic B) and starts/stops the claw spinning, down arrow is the cleaver (pneumatic A)
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -283,9 +283,8 @@ if(r2_pressed){
 else if(r1_pressed){
   setClawIntake(-127);   // Close claw
 }
-else if(claw_open_timer > 0){
-  setClawIntake(-127);   // Spin claw (R1 direction) after pressing right arrow
-  claw_open_timer--;
+else if(claw_spinning){
+  setClawIntake(-127);   // Spin claw (R1 direction) until right arrow is pressed again
 }
 else {
   setClawIntake(0);      // Stop and hold in place (brake is set to hold)
@@ -342,7 +341,7 @@ else{
 //pneumatics
 if(master.get_digital_new_press(DIGITAL_RIGHT)){ //only going to use one button press until you let go NEED
   toggleToggleBlocker(); // toggle blocker
-  claw_open_timer = 25;  // and spin the claw, 25 loops x 10ms = 0.25 seconds
+  claw_spinning = !claw_spinning; // and start or stop the claw spinning
 }
 
 if(master.get_digital_new_press(DIGITAL_DOWN)){ //only one press until you let go
