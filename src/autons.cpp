@@ -68,6 +68,26 @@ void basic_auton() { //close claw, drive forward, open claw
   setClawIntake(127);
   pros::delay(500);
   setClawIntake(0); // stop and hold open
+}
+
+
+
+void theoretical_auton() { //basic auton plus the match loader route
+  //start with the claw closed
+  setClawIntake(-127);
+  pros::delay(300);
+  setClawIntake(-30); // light grip so it stays closed
+  //lift up a little bit
+ 
+  
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+  pros::delay(800);
+  //open the claw
+  setClawIntake(127);
+  pros::delay(500);
+  setClawIntake(0); // stop and hold open
 
   chassis.pid_drive_set( -12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -121,6 +141,8 @@ void basic_auton() { //close claw, drive forward, open claw
   //here do inverse to get back to match loader
   
 }
+
+
 
 
 

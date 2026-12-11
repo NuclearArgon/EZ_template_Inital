@@ -63,6 +63,7 @@ void initialize() {
   // Autonomous Selector using LLEMU
   ez::as::auton_selector.autons_add({
       {"Basic Auton\n\nClose claw, drive forward, open claw", basic_auton},
+      {"Theoretical Auton\n\nBasic auton plus match loader route", theoretical_auton},
       {"Blue Single Flip", blue_single_flip},
       {"Red Double Flip", red_double_flip},
       {"PID Test\n\nTesting drive 10in + turn 360deg", pid_test},
