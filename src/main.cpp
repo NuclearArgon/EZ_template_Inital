@@ -251,7 +251,7 @@ void opcontrol() {
   l2 same as l1 but activates pnematic
   r2 opens the claw intake, r1 closes it, let go to stop
   y spins the toggle forward, b spins it backward, let go to stop
-  down arrow is the toggle blocker, right arrow is the cleaver
+  down arrow is the toggle blocker (claw spins in reverse while it is out), right arrow is the cleaver
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -281,6 +281,9 @@ if(r2_pressed){
 }
 else if(r1_pressed){
   setClawIntake(-127);   // Close claw
+}
+else if(toggle_blocker.is_extended()){
+  setClawIntake(127);    // Spin claw in reverse while the toggle blocker is out
 }
 else {
   setClawIntake(0);      // Stop and hold in place (brake is set to hold)

@@ -52,7 +52,7 @@ void default_constants() {
 ///
 // Drive Example
 ///
-void basic_auton() { //close claw, drive forward, open claw
+void basic_auton() { //close claw, drive forward, turn left, drive forward, open claw
   //start with the claw closed
   setClawIntake(-127);
   pros::delay(300);
@@ -60,6 +60,14 @@ void basic_auton() { //close claw, drive forward, open claw
   //lift up a little bit
  
   
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  //turn left
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -83,6 +91,14 @@ void theoretical_auton() { //basic auton plus the match loader route
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
+
+  //turn left
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
   pros::delay(800);
   //open the claw
   setClawIntake(127);
@@ -92,10 +108,16 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_drive_set( -12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(58_deg, TURN_SPEED);
+  chassis.pid_turn_set(-32_deg, TURN_SPEED); // 58 - 90 for the new start
   chassis.pid_wait();
 
   chassis.pid_drive_set( 20_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(58_deg, TURN_SPEED); // -32 + 90
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
   chassis.pid_turn_set(148_deg, TURN_SPEED); // 58 + 90
@@ -104,13 +126,7 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
-  chassis.pid_wait();
-
-  chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  chassis.pid_turn_set(148_deg, TURN_SPEED); // 238 - 90
+  chassis.pid_turn_set(58_deg, TURN_SPEED); // 148 - 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
@@ -119,7 +135,7 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
+  chassis.pid_turn_set(148_deg, TURN_SPEED); // 58 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in,DRIVE_SPEED, false);
@@ -134,7 +150,7 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(328_deg, TURN_SPEED); // 238 + 90
+  chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
@@ -158,7 +174,7 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false); // undo the 5 inch drive
   chassis.pid_wait();
 
-  chassis.pid_turn_set(238_deg, TURN_SPEED); // turn back to face the match loader
+  chassis.pid_turn_set(148_deg, TURN_SPEED); // turn back to face the match loader
   chassis.pid_wait();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);  // drive back into the match loader
@@ -180,38 +196,27 @@ void blue_single_flip() {
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
+
+  //turn left
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
   pros::delay(800);
   //open the claw
   setClawIntake(127);
   pros::delay(500);
   setClawIntake(0); // stop and hold open
 
-  chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
-  chassis.pid_turn_set( 58_deg, TURN_SPEED);
-  chassis.pid_wait();
-
-
-  chassis.pid_drive_set(9_in, DRIVE_SPEED, false);
+  //back up
+  chassis.pid_drive_set(-6_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(190_deg, TURN_SPEED);
+  //drive backwards into the wall at full speed to flip the toggle
+  chassis.pid_drive_set(-24_in, 127, false);
   chassis.pid_wait();
-
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
-
-  //chassis.pid_drive_set(-9.5_in, DRIVE_SPEED, false);
-  //chassis.pid_wait();
-  //chassis.pid_drive_set(-1_in, DRIVE_SPEED, false);
-  //chassis.pid_wait();
-
-  //lift up, then stop after 3 seconds so the chain doesnt snap
-  //setLift(-127);
- // pros::delay(1000);
- // setLift(0); // stop and hold where it is
-
-
 }
 
 
@@ -228,31 +233,34 @@ void red_double_flip() {
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
+
+  //turn left
+  chassis.pid_turn_set(-90_deg, TURN_SPEED);
+  chassis.pid_wait();
+
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  chassis.pid_wait();
   pros::delay(800);
   //open the claw
   setClawIntake(127);
   pros::delay(500);
   setClawIntake(0); // stop and hold open
 
-  chassis.pid_drive_set(-15_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
-  chassis.pid_turn_set( 58_deg, TURN_SPEED);
-  chassis.pid_wait();
-
-
-  chassis.pid_drive_set(9_in, DRIVE_SPEED, false);
+  //back up
+  chassis.pid_drive_set(-6_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_turn_set(210_deg, TURN_SPEED);
+  //drive backwards into the wall at full speed to flip the toggle
+  chassis.pid_drive_set(-24_in, 127, false);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(24_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
-  
-  chassis.pid_drive_set(-8_in, DRIVE_SPEED, false);
+  //drive forward 12 inches
+  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait();
 
-  chassis.pid_drive_set(10_in, DRIVE_SPEED, false);
+  //drive backwards into the wall again at full speed for the second flip
+  chassis.pid_drive_set(-24_in, 127, false);
   chassis.pid_wait();
 //
 //  //Change in drive motion from working code, if this messes up delete from here to next comment
