@@ -52,7 +52,7 @@ void default_constants() {
 ///
 // Drive Example
 ///
-void basic_auton() { //intake, lift a little, drive forward, turn left, drive forward, open claw
+void basic_auton() { //intake, lift up, drive forward, turn left, drive forward, lift down, open claw
   //intake at full speed until the drop
   setClawIntake(127);
 
@@ -69,8 +69,12 @@ void basic_auton() { //intake, lift a little, drive forward, turn left, drive fo
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
   chassis.pid_wait(); // full stop so the drop is in the right spot
 
-  //open the claw
-  setClawIntake(127);
+  //lower the lift back down the 3 rotations
+  lift_motors.move_relative(1080, 600); // 1080 degrees = 3 rotations down
+  pros::delay(400); // time for the lift to get down
+
+  //open the claw so the cone drops (opposite of the intake direction at the start)
+  setClawIntake(-127);
   pros::delay(250);
   setClawIntake(0); // stop and hold open
 }
