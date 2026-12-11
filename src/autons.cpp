@@ -52,12 +52,16 @@ void default_constants() {
 ///
 // Drive Example
 ///
-void basic_auton() { //close claw, drive forward, turn left, drive forward, open claw
-  //close the claw while driving forward 12 inches
+void basic_auton() { //intake, lift a little, drive forward, turn left, drive forward, open claw
+  //intake at full speed until the drop
   setClawIntake(-127);
+
+  //lift up about 3 inches while driving forward 12 inches
+  setLift(-127);
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
+  pros::delay(200); // how long the lift goes up, change this to get 3 inches
+  setLift(0);       // stop and hold
   chassis.pid_wait_quick_chain();
-  setClawIntake(-30); // light grip so it stays closed
 
   //turn left
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
