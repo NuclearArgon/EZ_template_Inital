@@ -53,7 +53,7 @@ void initialize() {
   // Set the drive to your own constants from autons.cpp!
   default_constants();
 
-  lift_motors.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD); // lift stays where it stops (auton and driver)
+  lift_motors.set_brake_mode_all(pros::E_MOTOR_BRAKE_HOLD); // both lift motors stay where they stop (auton and driver)
   clawintake_motor.set_brake_mode(pros::E_MOTOR_BRAKE_HOLD);  // claw stays where it stops (auton and driver)
 
   // These are already defaulted to these buttons, but you can change the left/right curve buttons here!
