@@ -126,6 +126,10 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_wait();
 
   // activate claw shit here like intake the stuff from match loader before driving back to put stuff in
+  setClawIntake(-127); // close claw on the cone
+  pros::delay(300);
+  setClawIntake(-30);  // light grip so it stays closed
+
   // then here drive backwards to place thingy to put cone
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
   chassis.pid_wait();
@@ -137,9 +141,28 @@ void theoretical_auton() { //basic auton plus the match loader route
   chassis.pid_wait();
 
   //raise lift to get ready to put cone down
+  setLift(-127);       // lift up
+  pros::delay(1000);
+  setLift(0);          // stop and hold
+
   //lower lift to put cone down
+  setLift(127);        // lift down
+  pros::delay(1000);
+  setLift(0);          // stop and hold
+
+  setClawIntake(127);  // open claw to let go of the cone
+  pros::delay(500);
+  setClawIntake(0);    // stop and hold open
+
   //here do inverse to get back to match loader
-  
+  chassis.pid_drive_set(-5_in, DRIVE_SPEED, false); // undo the 5 inch drive
+  chassis.pid_wait();
+
+  chassis.pid_turn_set(238_deg, TURN_SPEED); // turn back to face the match loader
+  chassis.pid_wait();
+
+  chassis.pid_drive_set(5_in, DRIVE_SPEED, false);  // drive back into the match loader
+  chassis.pid_wait();
 }
 
 
