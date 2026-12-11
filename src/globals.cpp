@@ -7,9 +7,9 @@ pros::MotorGroup lift_motors({18, -8}, pros::v5::MotorGears::blue); // Lift moto
 pros::Motor toggle_motor(16,pros::v5::MotorGears::green); //Toggle half motor (5.5W, 200 rpm) on port 16 - Y forward, B backward
 
 //Pneumatics
-pros::adi::Pneumatics cleaver('B',false); // Cleaver on 3-wire port B - right arrow toggles it
+pros::adi::Pneumatics cleaver('B',false); // Cleaver on 3-wire port B - no button right now
 pros::adi::Pneumatics mid_goal('C',false); // Match loader mechanism
-pros::adi::Pneumatics toggle_blocker('A',false); // Toggle blocker on 3-wire port A - down arrow toggles it
+pros::adi::Pneumatics toggle_blocker('A',false); // Toggle blocker on 3-wire port A - right arrow toggles it
 /*Funtions to use for pneumatics
 cleaver.extend();
 cleaver.retract();

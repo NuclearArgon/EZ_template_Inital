@@ -45,7 +45,7 @@ void initialize() {
   // chassis.odom_tracker_left_set(&vert_tracker);
 
   // Configure your chassis controls
-  chassis.opcontrol_curve_buttons_toggle(false);  // Off because right arrow is the cleaver
+  chassis.opcontrol_curve_buttons_toggle(false);  // Off because right arrow is the toggle blocker
   chassis.opcontrol_drive_activebrake_set(0.0);   // Sets the active brake kP. We recommend ~2.  0 will disable.
   chassis.opcontrol_drive_reverse_set(true);      // Keeps the sticks driving the same way, since positive is forward in autons
   chassis.opcontrol_curve_default_set(0.0, 0.0);  // Defaults for curve. If using tank, only the first parameter is used. (Comment this line out if you have an SD card!)
@@ -251,7 +251,7 @@ void opcontrol() {
   l2 same as l1 but activates pnematic
   r2 opens the claw intake, r1 closes it, let go to stop
   y spins the toggle forward, b spins it backward, let go to stop
-  down arrow is the toggle blocker (claw spins in reverse while it is out), right arrow is the cleaver
+  right arrow is the toggle blocker (claw opens while it is out), cleaver has no button
   l1 lifts up, l2 lifts down, let go to brake where it is
   */
   while (true) {
@@ -338,13 +338,14 @@ else{
 */
 
 //pneumatics
-if(master.get_digital_new_press(DIGITAL_DOWN)){ //only going to use one button press until you let go NEED
-  toggleToggleBlocker(); // toggle blocker
+if(master.get_digital_new_press(DIGITAL_RIGHT)){ //only going to use one button press until you let go NEED
+  toggleToggleBlocker(); // toggle blocker, claw opens while it is out (see claw code above)
 }
 
-if(master.get_digital_new_press(DIGITAL_RIGHT)){ //only one press until you let go
-  toggleCleaver(); // cleaver
-}
+//cleaver has no button right now
+//if(master.get_digital_new_press(DIGITAL_DOWN)){ //only one press until you let go
+//  toggleCleaver(); // cleaver
+//}
 
 
 
