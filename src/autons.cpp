@@ -31,7 +31,7 @@ void default_constants() {
   chassis.pid_odom_drive_exit_condition_set(90_ms, 1_in, 250_ms, 3_in, 500_ms, 750_ms);
   chassis.pid_turn_chain_constant_set(3_deg);
   chassis.pid_swing_chain_constant_set(5_deg);
-  chassis.pid_drive_chain_constant_set(3_in);
+  chassis.pid_drive_chain_constant_set(1_in);  // small so chained drives still go almost the full distance
 
   // Slew constants
   chassis.slew_turn_constants_set(3_deg, 70);
@@ -53,24 +53,20 @@ void default_constants() {
 // Drive Example
 ///
 void basic_auton() { //close claw, drive forward, turn left, drive forward, open claw
-  //start with the claw closed
+  //close the claw while driving forward 12 inches
   setClawIntake(-127);
-  pros::delay(250);
-  setClawIntake(-30); // light grip so it stays closed
-  //lift up a little bit
- 
-  
-  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  setClawIntake(-30); // light grip so it stays closed
 
   //turn left
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop so the drop is in the right spot
+
   //open the claw
   setClawIntake(127);
   pros::delay(250);
@@ -80,64 +76,60 @@ void basic_auton() { //close claw, drive forward, turn left, drive forward, open
 
 
 void theoretical_auton() { //basic auton plus the match loader route
-  //start with the claw closed
+  //close the claw while driving forward 12 inches
   setClawIntake(-127);
-  pros::delay(250);
-  setClawIntake(-30); // light grip so it stays closed
-  //lift up a little bit
- 
-  
-  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  setClawIntake(-30); // light grip so it stays closed
 
   //turn left
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop so the drop is in the right spot
+
   //open the claw
   setClawIntake(127);
   pros::delay(250);
   setClawIntake(0); // stop and hold open
 
   chassis.pid_drive_set( -12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(-32_deg, TURN_SPEED); // 58 - 90 for the new start
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set( 20_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(58_deg, TURN_SPEED); // -32 + 90
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(148_deg, TURN_SPEED); // 58 + 90
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(20_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(58_deg, TURN_SPEED); // 148 - 90
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(148_deg, TURN_SPEED); // 58 + 90
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(5_in,DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop at the match loader
 
   // activate claw shit here like intake the stuff from match loader before driving back to put stuff in
   setClawIntake(-127); // close claw on the cone
@@ -146,13 +138,13 @@ void theoretical_auton() { //basic auton plus the match loader route
 
   // then here drive backwards to place thingy to put cone
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(238_deg, TURN_SPEED); // 148 + 90
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop at the scoring spot
 
   //raise lift to get ready to put cone down
   setLift(-127);       // lift up
@@ -170,10 +162,10 @@ void theoretical_auton() { //basic auton plus the match loader route
 
   //here do inverse to get back to match loader
   chassis.pid_drive_set(-5_in, DRIVE_SPEED, false); // undo the 5 inch drive
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_turn_set(148_deg, TURN_SPEED); // turn back to face the match loader
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   chassis.pid_drive_set(5_in, DRIVE_SPEED, false);  // drive back into the match loader
   chassis.pid_wait();
@@ -184,36 +176,36 @@ void theoretical_auton() { //basic auton plus the match loader route
 
 
 void blue_single_flip() {
-  //start with the claw closed
+  //close the claw while driving forward 12 inches
   setClawIntake(-127);
-  pros::delay(250);
-  setClawIntake(-30); // light grip so it stays closed
-  //lift up a little bit
- 
-  
-  //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  setClawIntake(-30); // light grip so it stays closed
 
   //turn left
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop so the drop is in the right spot
+
   //open the claw
   setClawIntake(127);
   pros::delay(250);
   setClawIntake(0); // stop and hold open
 
-  //back up
+  //back up, then turn around so the front faces the wall
   chassis.pid_drive_set(-6_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
 
-  //drive backwards into the wall at full speed to flip the toggle
-  chassis.pid_drive_set(-24_in, 127, false);
-  chassis.pid_wait();
+  //drive forward into the wall at full speed to flip the toggle
+  chassis.drive_mode_set(ez::DISABLE); // turn off PID so it doesnt fight the push
+  chassis.drive_set(127, 127);
+  pros::delay(600); // long enough to reach the wall
+  chassis.drive_set(0, 0);
 }
 
 
@@ -221,43 +213,46 @@ void blue_single_flip() {
 // Combining Turn + Drive
 ///
 void red_double_flip() {
- setClawIntake(-127);
-  pros::delay(250);
-  setClawIntake(-30); // light grip so it stays closed
-  //lift up a little bit
- 
-  
-  //drive forward 12 inches
+  //close the claw while driving forward 12 inches
+  setClawIntake(-127);
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  setClawIntake(-30); // light grip so it stays closed
 
   //turn left
   chassis.pid_turn_set(-90_deg, TURN_SPEED);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
 
   //drive forward 12 inches
   chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait(); // full stop so the drop is in the right spot
+
   //open the claw
   setClawIntake(127);
   pros::delay(250);
   setClawIntake(0); // stop and hold open
 
-  //back up
+  //back up, then turn around so the front faces the wall
   chassis.pid_drive_set(-6_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  chassis.pid_wait_quick_chain();
+  chassis.pid_turn_set(90_deg, TURN_SPEED);
+  chassis.pid_wait_quick_chain();
 
-  //drive backwards into the wall at full speed to flip the toggle
-  chassis.pid_drive_set(-24_in, 127, false);
-  chassis.pid_wait();
+  //drive forward into the wall at full speed to flip the toggle
+  chassis.drive_mode_set(ez::DISABLE); // turn off PID so it doesnt fight the push
+  chassis.drive_set(127, 127);
+  pros::delay(600); // long enough to reach the wall
+  chassis.drive_set(0, 0);
 
-  //drive forward 12 inches
-  chassis.pid_drive_set(12_in, DRIVE_SPEED, false);
-  chassis.pid_wait();
+  //back off the wall 12 inches
+  chassis.pid_drive_set(-12_in, DRIVE_SPEED, false);
+  chassis.pid_wait_quick_chain();
 
-  //drive backwards into the wall again at full speed for the second flip
-  chassis.pid_drive_set(-24_in, 127, false);
-  chassis.pid_wait();
+  //drive forward into the wall again at full speed for the second flip
+  chassis.drive_mode_set(ez::DISABLE);
+  chassis.drive_set(127, 127);
+  pros::delay(400); // long enough to go 12 inches and hit the wall
+  chassis.drive_set(0, 0);
 //
 //  //Change in drive motion from working code, if this messes up delete from here to next comment
 //  chassis.pid_drive_set(-12_in, DRIVE_SPEED, true);
